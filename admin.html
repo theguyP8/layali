@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#fdfaf5">
+  <title>Administration — Layali Perfums</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="admin.js?v=1" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header">
+    <a class="wordmark" href="index.html" aria-label="Retour à Layali Perfums"><span class="wordmark-main">LAYALI</span><span class="wordmark-sub">PERFUMES</span></a>
+    <a class="text-link" href="index.html">Voir la boutique ↗</a>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-panel admin-login-panel" id="loginPanel">
+      <p class="step-label">espace privé</p>
+      <h1 class="admin-title">Administration Layali Perfums</h1>
+      <p class="admin-lead">Gérez le coffret 3×50ml + 5ml (219 DH), vos formules et vos références Homme, Femme & Unisex.</p>
+      <p class="admin-message" id="loginMessage" role="status" aria-live="polite" hidden></p>
+      <form class="login-form" id="loginForm">
+        <div class="form-field"><label for="adminPassword">Mot de passe administrateur</label><input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="200"></div>
+        <button class="button button-primary button-full" id="loginButton" type="submit">Se connecter</button>
+      </form>
+      <p class="secure-note">Session sécurisée côté serveur · expiration après 30 minutes</p>
+    </section>
+
+    <div class="is-hidden" id="adminPanel">
+      <p class="admin-message" id="adminMessage" role="status" aria-live="polite" hidden></p>
+
+      <section class="admin-panel" id="offersPanel">
+        <div class="admin-toolbar">
+          <div><p class="step-label">offres & coffrets</p><h2>Vos formules</h2><p id="offersMeta">Chargement…</p></div>
+          <div class="admin-product-actions"><button class="button button-primary" id="newOfferBtn" type="button">+ Nouvelle offre</button><button class="button button-outline" id="logoutBtn" type="button">Déconnexion</button></div>
+        </div>
+        <div class="admin-products" id="adminOffers"></div>
+        <p class="catalog-footnote">Format des créneaux : <code>3x50ml, 1x5ml</code> pour 3 flacons 50ml au choix + 1 testeur 5ml.</p>
+      </section>
+
+      <section class="admin-panel" id="productsPanel">
+        <div class="admin-toolbar">
+          <div><p class="step-label">catalogue</p><h2>Références Layali Perfums</h2><p id="catalogMeta">Chargement du catalogue…</p></div>
+          <div class="admin-product-actions"><button class="button button-primary" id="newProductBtn" type="button">+ Nouvelle référence</button></div>
+        </div>
+        <form class="bulk-form" id="bulkForm">
+          <p class="bulk-title">Vente à l’unité : appliquer un tarif (50ml) par collection</p>
+          <div class="form-field"><label for="bulkCategory">Collection concernée</label><select id="bulkCategory" name="category"><option value="all">Toutes les collections</option><option value="homme">Pour Homme</option><option value="femme">Pour Femme</option><option value="unisex">Unisex</option></select></div>
+          <div class="form-field"><label for="bulkPrice">Prix à l’unité (DH)</label><input id="bulkPrice" name="price" type="number" min="0" max="100000" step="0.01" placeholder="Ex. 80" required></div>
+          <button class="button button-primary" id="bulkBtn" type="submit">Appliquer</button>
+        </form>
+        <div class="admin-products" id="adminProducts"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="modal" id="offerDialog" aria-labelledby="offerDialogTitle">
+    <div class="modal-header"><div><p class="step-label">offre</p><h2 id="offerDialogTitle">Nouvelle offre</h2></div><button class="icon-button" id="closeOfferDialog" type="button" aria-label="Fermer">×</button></div>
+    <form id="offerForm">
+      <div class="admin-form" style="margin-top:19px">
+        <div class="form-field"><label for="offerName">Nom de l’offre *</label><input id="offerName" name="name" type="text" maxlength="80" required placeholder="Pack 3×50ml + Testeur 5ml"></div>
+        <div class="form-field"><label for="offerId">Identifiant *</label><input id="offerId" name="id" type="text" maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></div>
+        <div class="form-field"><label for="offerPrice">Prix du coffret (DH) *</label><input id="offerPrice" name="price" type="number" min="0.01" max="100000" step="0.01" required placeholder="219"></div>
+        <div class="form-field"><label for="offerBadge">Badge (facultatif)</label><input id="offerBadge" name="badge" type="text" maxlength="40" placeholder="Livraison Gratuite"></div>
+        <div class="form-field full"><label for="offerSlots">Répartition des flacons *</label><input id="offerSlots" name="slots" type="text" maxlength="160" required placeholder="3x50ml, 1x5ml"></div>
+        <div class="form-field"><label for="offerSortOrder">Ordre d’affichage</label><input id="offerSortOrder" name="sortOrder" type="number" min="0" max="9999" step="1" value="10"></div>
+        <div class="form-field checkbox-field"><input id="offerActive" name="active" type="checkbox" checked><label for="offerActive">Offre visible dans la boutique</label></div>
+        <div class="form-field full"><label for="offerDescription">Description (facultatif)</label><textarea id="offerDescription" name="description" maxlength="300" rows="2"></textarea></div>
+      </div>
+      <p class="admin-message" id="offerEditorMessage" role="status" aria-live="polite" hidden></p>
+      <div class="admin-form-actions"><button class="button button-outline" id="cancelOfferBtn" type="button">Annuler</button><button class="button button-primary" id="saveOfferBtn" type="submit">Enregistrer l’offre</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="productDialog" aria-labelledby="productDialogTitle">
+    <div class="modal-header"><div><p class="step-label">catalogue</p><h2 id="productDialogTitle">Nouvelle référence</h2></div><button class="icon-button" id="closeProductDialog" type="button" aria-label="Fermer">×</button></div>
+    <form id="productForm">
+      <div class="admin-form" style="margin-top:19px">
+        <div class="form-field"><label for="productId">Identifiant (ex. h029) *</label><input id="productId" name="id" type="text" maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></div>
+        <div class="form-field"><label for="productCode">Code catalogue (ex. H029) *</label><input id="productCode" name="code" type="text" maxlength="20" required placeholder="H029"></div>
+        <div class="form-field"><label for="productName">Nom du parfum *</label><input id="productName" name="name" type="text" maxlength="100" required placeholder="Sauvage"></div>
+        <div class="form-field"><label for="productBrand">Maison d’inspiration *</label><input id="productBrand" name="brand" type="text" maxlength="80" required placeholder="Dior"></div>
+        <div class="form-field"><label for="productCategory">Collection *</label><select id="productCategory" name="category" required><option value="homme">Pour Homme</option><option value="femme">Pour Femme</option><option value="unisex">Unisex</option></select></div>
+        <div class="form-field"><label for="productPrice">Prix à l’unité (DH)</label><input id="productPrice" name="price" type="number" min="0" max="100000" step="0.01" placeholder="0"></div>
+        <div class="form-field"><label for="productBadge">Badge (facultatif)</label><input id="productBadge" name="badge" type="text" maxlength="40" placeholder="Best-seller"></div>
+        <div class="form-field"><label for="productSortOrder">Ordre d’affichage</label><input id="productSortOrder" name="sortOrder" type="number" min="0" max="9999" step="1" value="999"></div>
+        <div class="form-field full"><label for="productDescription">Description / Notes</label><textarea id="productDescription" name="description" maxlength="600" rows="2"></textarea></div>
+        <div class="form-field checkbox-field full"><input id="productActive" name="active" type="checkbox" checked><label for="productActive">Référence visible dans la boutique</label></div>
+        <div class="form-field full"><label for="productImage">Photo du flacon</label><div class="upload-row"><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp"><button class="small-button" id="uploadImageBtn" type="button">Téléverser l’image</button></div><div class="image-preview" id="imagePreview"><div class="admin-thumb">L</div><p>Choisissez une photo, puis téléversez-la avant d’enregistrer.</p></div></div>
+      </div>
+      <p class="admin-message" id="editorMessage" role="status" aria-live="polite" hidden></p>
+      <div class="admin-form-actions"><button class="button button-outline" id="cancelProductBtn" type="button">Annuler</button><button class="button button-primary" id="saveProductBtn" type="submit">Enregistrer</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="adminToast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
